@@ -261,6 +261,10 @@ def edge_set(G: nx.MultiDiGraph) -> Set[Tuple[str, str, str]]:
     return s
 
 def check_claim_against_bbc(claim: str, bbc_graph: nx.MultiDiGraph) -> Dict:
+    # Ensure the input claim is a non-empty string
+    if not isinstance(claim, str) or not claim.strip():
+        raise ValueError("Claim must be a non-empty string.")
+
     cg = build_claim_graph(claim)
     sub = retrieve_relevant_subgraph(bbc_graph, cg, hops=2)
 
